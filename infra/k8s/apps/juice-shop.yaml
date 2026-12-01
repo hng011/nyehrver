@@ -1,0 +1,10 @@
+image:
+  repository: bkimminich/juice-shop
+  tag: "v20.5.0"
+port: 3000
+healthPath: /rest/admin/application-version
+host: "juice.kaktus.foo"
+replicas: 1
+resources:
+  requests: { cpu: 50m, memory: 192Mi }
+  limits:   { memory: 256Mi }
