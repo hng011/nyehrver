@@ -6,7 +6,8 @@ healthPath: /
 host: "chat.kaktus.foo"
 replicas: 1
 runAsUser: 1000
-# Add envSecret + encryptedData (OPENAI_API_KEY, BASE_URL, CODE) once sealed; until then users enter a key in Settings.
+# Holds CODE (access password). Created by hand with kubectl, not sealed: recreate it if the cluster is rebuilt.
+envSecret: nextchat-env
 resources:
   requests: { cpu: 20m, memory: 96Mi }
   limits:   { memory: 256Mi }
