@@ -12,6 +12,8 @@ host: ""
 domain: kaktus.foo
 certIssuer: letsencrypt-prod
 env: {}
+# Containers run with runAsNonRoot. If a pod fails with "image will run as root", set the uid the image expects:
+# runAsUser: 1000
 resources:
   requests: { cpu: 20m, memory: 64Mi }
   limits:   { memory: 128Mi }

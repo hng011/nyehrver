@@ -24,6 +24,9 @@ on:
       memory_limit:
         type: string
         default: ""
+      run_as_user:
+        type: string
+        default: ""
       replicas:
         type: number
         default: 1
@@ -121,6 +124,7 @@ jobs:
         env:
           ENV_SECRET: ${{ inputs.env_secret }}
           MEMORY_LIMIT: ${{ inputs.memory_limit }}
+          RUN_AS_USER: ${{ inputs.run_as_user }}
           PERSISTENCE_SIZE: ${{ inputs.persistence_size }}
           TCP_PROBE: ${{ inputs.tcp_probe }}
           HOST: ${{ inputs.host }}
@@ -146,6 +150,7 @@ jobs:
           if [ -n "$ENV_SECRET" ]; then echo "envSecret: $ENV_SECRET" >> "$FILE"; fi
           if [ -n "$PERSISTENCE_SIZE" ]; then printf 'persistence:\n  enabled: true\n  size: %s\n' "$PERSISTENCE_SIZE" >> "$FILE"; fi
           if [ "$TCP_PROBE" = true ]; then echo 'healthPath: ""' >> "$FILE"; fi
+          if [ -n "$RUN_AS_USER" ]; then echo "runAsUser: $RUN_AS_USER" >> "$FILE"; fi
           if [ -n "$MEMORY_LIMIT" ]; then printf 'resources:\n  limits:\n    memory: %s\n' "$MEMORY_LIMIT" >> "$FILE"; fi
           if [ -f "$RUNNER_TEMP/encrypted-values.json" ]; then
             printf 'encryptedData: %s\n' "$(jq -c .encryptedData "$RUNNER_TEMP/encrypted-values.json")" >> "$FILE"
