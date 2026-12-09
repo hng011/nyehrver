@@ -4,3 +4,9 @@
 */tofu/cloud-init.rendered.yaml
 infra/ansible/inventory.*.ini
 infra/secrets/
+.DS_Store
+*/tofu/.terraform/
+*.tfstate
+*.tfstate.*
+*/tofu/cloud-init.rendered*
+*/tofu/cloud-init.yaml
