@@ -5,6 +5,7 @@ port: 3000
 healthPath: /
 host: "chat.kaktus.foo"
 replicas: 1
+runAsUser: 1000
 # Add envSecret + encryptedData (OPENAI_API_KEY, BASE_URL, CODE) once sealed; until then users enter a key in Settings.
 resources:
   requests: { cpu: 20m, memory: 96Mi }
